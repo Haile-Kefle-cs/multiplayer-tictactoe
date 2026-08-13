@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplayer Tic-Tac-Toe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Tic-Tac-Toe Online</h1>
+        <p class="subtitle">Play with friends in real-time!</p>
+        
+        <!-- Menu Screen -->
+        <div id="menu" class="screen active">
+            <div class="menu-content">
+                <h2>Start Playing</h2>
+                <p class="instructions">Enter your name to start playing</p>
+                
+                <!-- Player Name Input (Required) -->
+                <div class="name-input-section">
+                    <label for="playerNameInput">
+                        Your Name: <span class="required">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="playerNameInput" 
+                        placeholder="Enter your name (required)" 
+                        maxlength="20"
+                        autocomplete="off"
+                        required
+                    >
+                    <small class="error-message" id="nameError"></small>
+                </div>
+                
+                <button id="createRoomBtn" class="btn btn-primary btn-large">
+                    ➕ Create New Game
+                </button>
+                
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+                
+                <div class="join-section">
+                    <h3>Join Existing Game</h3>
+                    <p class="hint">Enter the 6-character code from your friend</p>
+                    <div class="join-input-group">
+                        <input 
+                            type="text" 
+                            id="roomCodeInput" 
+                            placeholder="ABC123" 
+                            maxlength="6"
+                            autocomplete="off"
+                        >
+                        <button id="joinRoomBtn" class="btn btn-secondary">
+                            Join Game
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Waiting Screen -->
+        <div id="waiting" class="screen">
+            <div class="waiting-content">
+                <h2>⏳ Waiting for Opponent</h2>
+                <p>Share this code with your friend:</p>
+                <div class="room-code-box">
+                    <span id="roomCodeDisplay">------</span>
+                    <button id="copyCodeBtn" class="btn-copy" title="Copy code">
+                        📋 Copy
+                    </button>
+                </div>
+                <div class="loader"></div>
+                <p class="waiting-text">Waiting for player 2 to join...</p>
+                <button id="cancelWaitBtn" class="btn btn-danger btn-small">
+                    Cancel
+                </button>
+            </div>
+        </div>
+        
+        <!-- Game Screen -->
+        <div id="game" class="screen">
+            <div class="game-header">
+                <div class="player-info-box">
+                    <div class="player-you">
+                        <span class="player-label">You</span>
+                        <span id="playerName" class="player-name">Player 1</span>
+                        <span id="playerSymbol" class="player-symbol">X</span>
+                    </div>
+                    <div class="vs-divider">VS</div>
+                    <div class="player-opponent">
+                        <span class="player-label">Opponent</span>
+                        <span id="opponentName" class="player-name">Player 2</span>
+                        <span id="opponentSymbol" class="player-symbol">O</span>
+                    </div>
+                </div>
+                
+                <div class="room-info">
+                    <span class="badge-label">Room</span>
+                    <span id="currentRoomCode" class="room-code-small">------</span>
+                </div>
+            </div>
+            
+            <div id="turnBanner" class="turn-banner">
+                <span id="turnText">Your turn!</span>
+            </div>
+            
+            <div class="board-container">
+                <div class="board" id="board">
+                    <div class="cell" data-index="0"></div>
+                    <div class="cell" data-index="1"></div>
+                    <div class="cell" data-index="2"></div>
+                    <div class="cell" data-index="3"></div>
+                    <div class="cell" data-index="4"></div>
+                    <div class="cell" data-index="5"></div>
+                    <div class="cell" data-index="6"></div>
+                    <div class="cell" data-index="7"></div>
+                    <div class="cell" data-index="8"></div>
+                </div>
+            </div>
+            
+            <div id="gameMessage" class="game-message"></div>
+            
+            <div class="game-actions">
+                <button id="restartBtn" class="btn btn-secondary" disabled>
+                    🔄 Play Again
+                </button>
+                <button id="leaveBtn" class="btn btn-danger">
+                    🚪 Leave Game
+                </button>
+            </div>
+        </div>
+        
+        <!-- Game Over Modal -->
+        <div id="gameOverModal" class="modal">
+            <div class="modal-content game-over-content">
+                <div id="gameOverEmoji" class="game-over-emoji">🏆</div>
+                <h2 id="gameOverTitle">Winner Announcement</h2>
+                <div id="winnerDisplay" class="winner-display">
+                    <span id="winnerName" class="winner-name"></span>
+                </div>
+                <p id="gameOverMessage"></p>
+                <div class="modal-buttons">
+                    <button id="playAgainBtn" class="btn btn-primary">
+                        Play Again
+                    </button>
+                    <button id="backToMenuBtn" class="btn btn-secondary">
+                        Main Menu
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Error Toast -->
+        <div id="toast" class="toast"></div>
+        
+        <!-- Connection Status -->
+        <div id="connectionStatus" class="connection-status">Connecting...</div>
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
